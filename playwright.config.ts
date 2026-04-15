@@ -8,6 +8,8 @@ import { defineConfig, devices } from '@playwright/test';
 // import path from 'path';
 // dotenv.config({ path: path.resolve(__dirname, '.env') });
 
+console.log('Hello from config 👋👋👋👋👋👋👋👋👋👋👋👋👋👋👋👋👋👋'); 
+
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
@@ -22,7 +24,26 @@ export default defineConfig({
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: 'html',
+  reporter: [
+    [
+      'html', {
+        open: 'never', // Don't open HTML report automatically after the test run
+      }
+    ],
+    [
+      'allure-playwright',
+      {
+        detail: true, // Include detailed information in the Allure report
+        suiteTitle: true, // Include suite titles in the Allure report
+        environmentInfo: {
+          name: 'TEST',
+          appName: 'CURA Healthcare',
+          Release: '1.1',
+          node_version: process.version
+        }
+      }
+    ]
+  ],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
@@ -30,6 +51,8 @@ export default defineConfig({
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
+    navigationTimeout: 30_000,
+    
   },
 
   /* Configure projects for major browsers */
@@ -39,15 +62,15 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'] },
     },
 
-    {
-      name: 'firefox',
-      use: { ...devices['Desktop Firefox'] },
-    },
+    // {
+    //   name: 'firefox',
+    //   use: { ...devices['Desktop Firefox'] },
+    // },
 
-    {
-      name: 'webkit',
-      use: { ...devices['Desktop Safari'] },
-    },
+    // {
+    //   name: 'webkit',
+    //   use: { ...devices['Desktop Safari'] },
+    // },
 
     /* Test against mobile viewports. */
     // {

@@ -1,0 +1,86 @@
+Config at run-time: {
+    "configFile": "C:\\Users\\tange\\OneDrive\\Desktop\\SonicFramework-main\\AITesterBlueprint\\playwright.config.ts",
+    "rootDir": "C:\\Users\\tange\\OneDrive\\Desktop\\SonicFramework-main\\AITesterBlueprint\\tests",
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+        "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+        {
+            "grep": {},
+            "grepInvert": null,
+            "outputDir": "C:\\Users\\tange\\OneDrive\\Desktop\\SonicFramework-main\\AITesterBlueprint\\test-results",
+            "repeatEach": 1,
+            "retries": 0,
+            "metadata": {},
+            "name": "chromium",
+            "testDir": "C:\\Users\\tange\\OneDrive\\Desktop\\SonicFramework-main\\AITesterBlueprint\\tests",
+            "snapshotDir": "C:\\Users\\tange\\OneDrive\\Desktop\\SonicFramework-main\\AITesterBlueprint\\tests",
+            "testIgnore": [],
+            "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+            "timeout": 30000,
+            "use": {
+                "trace": "on-first-retry",
+                "navigationTimeout": 30000,
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.15 Safari/537.36",
+                "viewport": {
+                    "width": 1280,
+                    "height": 720
+                },
+                "screen": {
+                    "width": 1920,
+                    "height": 1080
+                },
+                "deviceScaleFactor": 1,
+                "isMobile": false,
+                "hasTouch": false,
+                "defaultBrowserType": "chromium",
+                "headless": false
+            },
+            "dependencies": [],
+            "ignoreSnapshots": false,
+            "__projectId": "chromium"
+        }
+    ],
+    "quiet": false,
+    "reporter": [
+        [
+            "html",
+            {
+                "open": "never"
+            }
+        ],
+        [
+            "C:\\Users\\tange\\OneDrive\\Desktop\\SonicFramework-main\\AITesterBlueprint\\node_modules\\allure-playwright\\dist\\cjs\\index.js",
+            {
+                "detail": true,
+                "suiteTitle": true,
+                "environmentInfo": {
+                    "name": "TEST",
+                    "appName": "CURA Healthcare",
+                    "Release": "1.1",
+                    "node_version": "v24.12.0"
+                }
+            }
+        ]
+    ],
+    "reportSlowTests": {
+        "max": 5,
+        "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.59.1",
+    "workers": 6,
+    "webServer": null
+}

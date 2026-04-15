@@ -4,7 +4,14 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "cucumberWithTS": "npx cucumber-js src/features/*.feature --require-module ts-node/register --require src/step-definitions/**/*.ts --require src/utils/cucumber-timeout.ts"
+    "cucumberWithTS": "npx cucumber-js src/features/*.feature --require-module ts-node/register --require src/step-definitions/**/*.ts --require src/utils/cucumber-timeout.ts",
+    "makeappoint": "npx playwright test tests/makeappoinments.spec.ts --headed",
+    "elementhandling": "npx playwright test tests/elementhandling.spec.ts --headed",
+    "inventory": "npx playwright test tests/inventory.spec.ts --headed",
+    "mkapt": "npx playwright test tests/debug.mkapt.spec.ts --headed",
+    "mkapt-ui": "npx playwright test tests/debug.mkapt.spec.ts --ui --headed",
+    "mkapt-cli": "set PWDEBUG=1 && npx playwright test tests/debug.mkapt.spec.ts",
+    "mkapt-trace": "npx playwright test tests/debug.mkapt.spec.ts --trace on"
   },
   "keywords": [],
   "author": "",
@@ -15,6 +22,8 @@
     "@faker-js/faker": "^10.4.0",
     "@playwright/test": "^1.59.1",
     "@types/node": "^25.6.0",
+    "allure-commandline": "^2.38.1",
+    "allure-playwright": "^3.7.1",
     "ts-node": "^10.9.2"
   }
 }
